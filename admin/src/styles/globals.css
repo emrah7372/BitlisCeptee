@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-ink;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-muted;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold
+           transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500
+           focus-visible:ring-offset-2 focus-visible:ring-offset-surface
+           disabled:pointer-events-none disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-soft hover:bg-brand-700 active:bg-brand-800;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-ink border border-surface-border hover:bg-surface-card;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-danger/90;
+  }
+  .btn-ghost {
+    @apply btn text-ink-soft hover:bg-surface-card hover:text-ink;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  /* ── Inputs ──────────────────────────────────────────────────────── */
+  .input {
+    @apply block w-full rounded-lg border border-surface-border bg-white px-3.5 py-2.5 text-sm text-ink
+           placeholder-ink-muted transition-all
+           focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20
+           disabled:bg-surface-card disabled:text-ink-muted;
+  }
+  .input-error {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+
+  .label {
+    @apply block text-xs font-bold uppercase tracking-[0.08em] text-ink-soft mb-1.5;
+  }
+
+  .form-label {
+    @apply label;
+  }
+
+  /* ── Cards ───────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-xl border border-surface-border shadow-soft;
+  }
+  .card-soft {
+    @apply bg-surface-card rounded-xl border border-surface-border;
+  }
+
+  /* ── Badges ──────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .badge-green  { @apply badge bg-success-soft text-success ring-1 ring-inset ring-success/20; }
+  .badge-red    { @apply badge bg-danger-soft text-danger ring-1 ring-inset ring-danger/20; }
+  .badge-yellow { @apply badge bg-warning-soft text-accent-700 ring-1 ring-inset ring-warning/25; }
+  .badge-blue   { @apply badge bg-brand-50 text-brand-800 ring-1 ring-inset ring-brand-600/20; }
+  .badge-gray   { @apply badge bg-surface-card text-ink-soft ring-1 ring-inset ring-surface-border; }
+  .badge-purple { @apply badge bg-accent-50 text-accent-700 ring-1 ring-inset ring-accent-400/25; }
+
+  /* ── Loading spinner ring colour (used by Spinner component) ──── */
+  .spinner-ring {
+    @apply border-brand-600 border-t-transparent;
+  }
+}
+
+/* ── Live-tracking marker (rendered through Leaflet's divIcon) ─────── */
+/* These cannot live inside @layer components — Leaflet injects the
+   markup outside the React tree, so Tailwind's purger would strip them. */
+.vt-pin-wrap {
+  background: transparent !important;
+  border: none !important;
+}
+.vt-pin {
+  position: relative;
+  width: 34px;
+  height: 44px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+.vt-pin[data-health='fresh'] svg circle {
+  animation: vt-pulse 1.6s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes vt-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(0.78); }
+}
+.vt-pin__label {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #111827;
+  pointer-events: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
